@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五子棋房間</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">MINIMAL GAME PLATFORM</p>
+        <h1>五子棋房間</h1>
+        <p class="subtitle">建立房間、分享代碼，兩個人即時對戰。</p>
+      </div>
+      <div class="online-dot">
+        <span></span>
+        即時連線
+      </div>
+    </section>
+
+    <section id="lobby" class="panel lobby">
+      <div class="field">
+        <label for="name">你的名稱</label>
+        <input id="name" maxlength="20" placeholder="例如：Jack" />
+      </div>
+
+      <div class="actions">
+        <button id="createBtn" class="primary">建立新房間</button>
+      </div>
+
+      <div class="divider"><span>或</span></div>
+
+      <div class="join-row">
+        <div class="field grow">
+          <label for="roomCode">房間代碼</label>
+          <input id="roomCode" maxlength="5" placeholder="ABCDE" />
+        </div>
+        <button id="joinBtn" class="secondary">加入房間</button>
+      </div>
+
+      <p id="lobbyMessage" class="message"></p>
+    </section>
+
+    <section id="game" class="game hidden">
+      <aside class="panel sidebar">
+        <div class="room-header">
+          <div>
+            <p class="label">房間代碼</p>
+            <div class="code-row">
+              <strong id="code">—</strong>
+              <button id="copyBtn" class="text-button">複製</button>
+            </div>
+          </div>
+          <button id="leaveBtn" class="text-button danger">離開</button>
+        </div>
+
+        <div class="status-card">
+          <p class="label">目前狀態</p>
+          <h2 id="status">等待玩家加入</h2>
+          <p id="roleText"></p>
+        </div>
+
+        <div class="players">
+          <div class="player-card">
+            <span class="stone black"></span>
+            <div>
+              <p class="label">黑棋</p>
+              <strong id="blackPlayer">等待中</strong>
+            </div>
+          </div>
+          <div class="player-card">
+            <span class="stone white"></span>
+            <div>
+              <p class="label">白棋</p>
+              <strong id="whitePlayer">等待中</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-meta">
+          <span>觀戰人數</span>
+          <strong id="spectators">0</strong>
+        </div>
+
+        <button id="resetBtn" class="secondary full">重新開始</button>
+        <p id="gameMessage" class="message"></p>
+      </aside>
+
+      <section class="panel board-panel">
+        <div id="board" class="board" aria-label="五子棋棋盤"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
